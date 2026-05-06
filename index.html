@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAST — Colour Generator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- ── HEADER ── -->
+    <header class="site-header">
+      <div class="header-inner">
+        <h1 class="wordmark">CAST</h1>
+        <p class="tagline">Cast your palette. Cast the die.</p>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- ══════════════════════════════════════
+           SECTION 1 — MOOD AXIS
+           8 mood buttons. Clicking one sets the
+           active mood, which constrains the HSL
+           envelope used by the generator.
+           JS: setMood(moodKey)
+           Active state toggled via .active class.
+      ══════════════════════════════════════ -->
+      <section class="mood-strip" id="moodStrip">
+        <p class="section-label">Mood</p>
+        <div class="mood-options" id="moodOptions">
+          <!-- Injected by JS — one button per mood -->
+          <!-- e.g.: <button class="mood-btn active" data-mood="dusk">Dusk</button> -->
+        </div>
+      </section>
+
+
+      <!-- ══════════════════════════════════════
+           SECTION 2 — DICE AREA
+           Dice injected by JS as before.
+           Each die now also shows:
+           - face number
+           - roll counter (n/3)
+           - coloured ring matching its die-index colour
+           Click die → rollSingle(index)
+      ══════════════════════════════════════ -->
+      <section class="dice-area" id="diceArea">
+        <!-- Dice injected by JS -->
+      </section>
+
+
+      <!-- ══════════════════════════════════════
+           SECTION 3 — CONTROLS
+           Same 3 buttons as before + new Export
+           button. Export opens the export drawer.
+      ══════════════════════════════════════ -->
+      <div class="controls">
+        <button id="rollBtn" class="btn btn--primary">Roll</button>
+        <button id="addDieBtn" class="btn btn--ghost">+ Die</button>
+        <button id="clearBtn" class="btn btn--danger">Clear</button>
+        <button id="exportBtn" class="btn btn--export">Export ↓</button>
+      </div>
+
+
+      <!-- ══════════════════════════════════════
+           SECTION 4 — PALETTE STATUS BAR
+           Shows: total colour count, palette name
+           (algorithmically generated from hue data),
+           and the view-mode toggle.
+      ══════════════════════════════════════ -->
+      <div class="palette-bar" id="paletteBar">
+
+        <div class="palette-meta">
+          <!-- e.g. "12 colours" -->
+          <span class="colour-count" id="colourCount">0 colours</span>
+
+          <!-- Algorithmically generated palette name -->
+          <!-- e.g. "Burnt Meridian" -->
+          <span class="palette-name" id="paletteName">—</span>
+        </div>
+
+        <!-- View mode toggle: Swatches / Contrast / List -->
+        <div class="view-toggle" id="viewToggle">
+          <button class="view-btn active" data-view="swatches" title="Swatches">▦</button>
+          <button class="view-btn" data-view="contrast" title="Contrast Scores">◑</button>
+          <button class="view-btn" data-view="list" title="List">≡</button>
+        </div>
+
+      </div>
+
+
+      <!-- ══════════════════════════════════════
+           SECTION 5 — PALETTE
+           Swatches injected by JS.
+
+           VIEW: swatches (default)
+             .swatch with .swatch-color + .swatch-footer
+             Footer shows: hex label + lock button + nearest named colour
+             Lock button → toggleLock(color)
+             Locked swatches get class .locked
+
+           VIEW: contrast
+             Same swatches but .swatch-footer shows
+             WCAG scores vs white and black instead
+
+           VIEW: list
+             Flat table: colour block | hex | name | contrast vs white | contrast vs black | lock
+      ══════════════════════════════════════ -->
+      <section class="palette" id="palette">
+        <!-- Swatches injected by JS -->
+      </section>
+
+
+      <!-- ══════════════════════════════════════
+           SECTION 6 — EXPORT DRAWER
+           Hidden by default. Shown when #exportBtn
+           is clicked. JS toggles .open on this element.
+
+           Contains 3 export options:
+           1. CSS custom properties block (copy)
+           2. Tailwind config snippet (copy)
+           3. Plain hex list (copy)
+
+           Each has a <pre> with the formatted output
+           and a copy button.
+      ══════════════════════════════════════ -->
+      <aside class="export-drawer" id="exportDrawer">
+
+        <div class="export-drawer-header">
+          <h2 class="export-title">Export Palette</h2>
+          <button class="export-close" id="exportClose" aria-label="Close export">✕</button>
+        </div>
+
+        <div class="export-options">
+
+          <div class="export-block">
+            <p class="export-block-label">CSS Custom Properties</p>
+            <pre class="export-code" id="exportCSS"></pre>
+            <button class="copy-btn" data-target="exportCSS">Copy</button>
+          </div>
+
+          <div class="export-block">
+            <p class="export-block-label">Tailwind Config</p>
+            <pre class="export-code" id="exportTailwind"></pre>
+            <button class="copy-btn" data-target="exportTailwind">Copy</button>
+          </div>
+
+          <div class="export-block">
+            <p class="export-block-label">Hex List</p>
+            <pre class="export-code" id="exportHex"></pre>
+            <button class="copy-btn" data-target="exportHex">Copy</button>
+          </div>
+
+        </div>
+
+      </aside>
+
+      <!-- Export drawer backdrop -->
+      <div class="export-backdrop" id="exportBackdrop"></div>
+
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
